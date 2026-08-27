@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>青盾 - 已拦截高风险网站</title>
+  <link rel="stylesheet" href="block.css">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="panel">
+      <div class="shield">!</div>
+
+      <h1 id="conclusion">已拦截疑似钓鱼网站</h1>
+      <p class="blocked-url" id="blocked-url"></p>
+
+      <div class="score-bar">
+        <div class="score-block">
+          <div class="score-label">风险评分</div>
+          <div class="score-value" id="risk-score">--</div>
+        </div>
+        <div class="score-block">
+          <div class="score-label">判定置信度</div>
+          <div class="score-value" id="confidence">--</div>
+        </div>
+      </div>
+
+      <section class="block">
+        <h2>判定依据</h2>
+        <ul class="evidence" id="evidence-list">
+          <li>正在加载检测详情...</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>防护建议</h2>
+        <ul class="advice" id="advice-list"></ul>
+      </section>
+
+      <section class="block knowledge hidden" id="knowledge-card">
+        <h2>反诈知识卡片</h2>
+        <div class="knowledge-title" id="knowledge-title"></div>
+        <div class="knowledge-body" id="knowledge-body"></div>
+      </section>
+
+      <section class="block campus hidden" id="campus-tips">
+        <h2>校园反诈提醒</h2>
+        <ul class="advice" id="campus-list"></ul>
+      </section>
+
+      <div class="actions">
+        <button id="btn-back" class="btn-primary">返回安全页面</button>
+        <button id="btn-continue" class="btn-risk" disabled>我已了解风险，继续访问（10s）</button>
+        <button id="btn-report" class="btn-plain">这是误报？上报</button>
+      </div>
+
+      <div class="report-note hidden" id="report-note-box">
+        <label for="report-note">补充说明（选填，不会上传页面内容）</label>
+        <textarea id="report-note" rows="2" maxlength="500"
+          placeholder="例如：这是我学校的官网，被误判了"></textarea>
+        <button id="btn-report-submit" class="btn-plain">确认提交</button>
+      </div>
+
+      <p class="report-hint" id="report-hint"></p>
+      <p class="footnote">本页由青盾本地检测引擎生成，页面内容未上传至任何第三方服务器</p>
+    </div>
+  </div>
+
+  <script src="block.js"></script>
+</body>
+</html>

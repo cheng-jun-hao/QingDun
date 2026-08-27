@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青盾</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>青盾</h1>
+      <span class="subtitle">AI反钓鱼检测</span>
+    </div>
+
+    <div id="current-page" class="section">
+      <div class="label">当前页面</div>
+      <div id="page-url" class="url">--</div>
+      <div id="page-status" class="status status-unknown">检测中</div>
+      <button id="btn-recheck" class="btn-recheck" style="display:none;">🔄 重新检测</button>
+    </div>
+
+    <div id="risk-details" class="section hidden">
+      <div class="label">风险分析</div>
+      <div id="risk-score" class="risk-score"></div>
+      <div id="risk-evidence" class="evidence"></div>
+    </div>
+
+    <div class="section">
+      <div class="label">统计</div>
+      <div class="stats-row">
+        <span>今日拦截: <strong id="today-blocks">0</strong></span>
+        <span>累计检测: <strong id="total-detections">0</strong></span>
+      </div>
+    </div>
+
+    <div id="report-box" class="section hidden">
+      <div class="label">反馈</div>
+      <button id="btn-report" class="btn-report">上报误判</button>
+      <div id="report-hint" class="hint"></div>
+    </div>
+
+    <div class="footer">
+      <label class="toggle">
+        <input type="checkbox" id="student-mode">
+        <span>学生模式</span>
+      </label>
+      <a href="#" id="options-link">设置</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

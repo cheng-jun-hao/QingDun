@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>青盾 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>青盾设置</h1>
+      <p class="subtitle">AI 反钓鱼网站检测系统</p>
+    </header>
+
+    <section class="card">
+      <h2>检测模式</h2>
+
+      <div class="item">
+        <div class="item-info">
+          <div class="item-title">学生模式</div>
+          <div class="item-desc">面向学生群体：扩大 LLM 复核范围（灰区 15-75），拦截页额外展示校园高发骗局提醒（学籍验证、奖学金退费、刷单兼职等）</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="student-mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="item">
+        <div class="item-info">
+          <div class="item-title">启用 LLM 多模态分析</div>
+          <div class="item-desc">灰色区域页面调用大模型分析页面文本与截图，准确率更高但耗时增加</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enable-llm" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="item">
+        <div class="item-info">
+          <div class="item-title">启用页面截图</div>
+          <div class="item-desc">用于多模态视觉分析，截图失败时自动降级为纯文本分析</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enable-screenshot" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>服务配置</h2>
+
+      <div class="item column">
+        <div class="item-title">检测服务地址</div>
+        <div class="item-desc">本地后端服务的访问地址</div>
+        <div class="input-row">
+          <input type="text" id="backend-url" placeholder="http://127.0.0.1:5000">
+          <button id="test-connection" class="btn-secondary">测试连接</button>
+        </div>
+        <div class="hint" id="connection-status"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>隐私</h2>
+
+      <div class="item">
+        <div class="item-info">
+          <div class="item-title">匿名统计上报</div>
+          <div class="item-desc">默认关闭。开启后仅上报域名哈希与检测结论（不含 URL 原文、页面内容、表单数据、截图），用于统计误报率并优化阈值</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="anonymous-stats">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="item">
+        <div class="item-info">
+          <div class="item-title">本地检测记录</div>
+          <div class="item-desc">清除浏览器本地存储的检测历史与统计数据</div>
+        </div>
+        <button id="clear-data" class="btn-danger">清除记录</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>用户白名单</h2>
+      <div class="item column">
+        <div class="item-desc">每行一个域名，这些域名将跳过检测</div>
+        <textarea id="user-whitelist" rows="5" placeholder="example.com&#10;school.edu.cn"></textarea>
+      </div>
+    </section>
+
+    <footer>
+      <button id="save" class="btn-primary">保存设置</button>
+      <span class="save-hint" id="save-hint"></span>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

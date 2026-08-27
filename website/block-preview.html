@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>青盾拦截页面预览 | Block Page Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #07090b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .wrapper { width: 100%; max-width: 720px; }
+    .panel {
+      background: #0e141b;
+      border: 1px solid #1a2330;
+      padding: 48px 40px;
+    }
+    .shield {
+      width: 64px;
+      height: 64px;
+      background: #ff3d57;
+      color: #fff;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    h1 {
+      color: #ff3d57;
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .blocked-url {
+      color: #8395a7;
+      font-size: 13px;
+      text-align: center;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      word-break: break-all;
+      margin-bottom: 32px;
+      padding: 8px 12px;
+      background: #090d12;
+      border: 1px solid #1a2330;
+    }
+    .score-bar {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .score-block {
+      flex: 1;
+      background: #090d12;
+      border: 1px solid #1a2330;
+      padding: 16px;
+      text-align: center;
+    }
+    .score-label { color: #8395a7; font-size: 12px; margin-bottom: 8px; }
+    .score-value { color: #00e676; font-size: 32px; font-weight: 800; }
+    .block { margin-bottom: 28px; }
+    .block h2 {
+      color: #00e676;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1a2330;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .evidence, .advice {
+      list-style: none;
+      color: #c8d6e5;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .evidence li, .advice li {
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .evidence li::before, .advice li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: #00e676;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #00e676;
+      color: #07090b;
+    }
+    .btn-primary:hover { background: #00c864; }
+    .btn-risk {
+      background: #ff3d57;
+      color: #fff;
+    }
+    .btn-risk:disabled {
+      background: #1a2330;
+      color: #5c6b7a;
+      cursor: not-allowed;
+    }
+    .btn-plain {
+      background: transparent;
+      color: #8395a7;
+      border: 1px solid #2a3a4e;
+    }
+    .btn-plain:hover { border-color: #00e676; color: #00e676; }
+    .footnote {
+      text-align: center;
+      color: #5c6b7a;
+      font-size: 12px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #1a2330;
+    }
+    .preview-tag {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #00e676;
+      color: #07090b;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="preview-tag">PREVIEW MODE</div>
+
+<div class="wrapper">
+  <div class="panel">
+    <div class="shield">!</div>
+
+    <h1>已拦截疑似钓鱼网站</h1>
+    <p class="blocked-url">blocked URL: http://fake-login.phishing-site.cn</p>
+
+    <div class="score-bar">
+      <div class="score-block">
+        <div class="score-label">风险评分</div>
+        <div class="score-value" style="color: #ff3d57;">92</div>
+      </div>
+      <div class="score-block">
+        <div class="score-label">判定置信度</div>
+        <div class="score-value">0.91</div>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2>判定依据</h2>
+      <ul class="evidence">
+        <li>域名创建时间仅 3 天，为新注册域名</li>
+        <li>ICP 备案信息缺失</li>
+        <li>SSL 证书与域名不匹配</li>
+        <li>页面包含可疑登录表单</li>
+        <li>LLM 语义分析判定为钓鱼意图</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>防护建议</h2>
+      <ul class="advice">
+        <li>请勿在该网站输入任何账号密码</li>
+        <li>核实网址是否为官方网站</li>
+        <li>如需访问，请确认网站安全后再操作</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <button class="btn-primary">返回安全页面</button>
+      <button class="btn-risk">我已了解风险，继续访问</button>
+      <button class="btn-plain">这是误报？上报</button>
+    </div>
+
+    <p class="footnote">本页由青盾本地检测引擎生成，页面内容未上传至任何第三方服务器</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+# ============================================================
+# 白名单策略：默认忽略一切，仅放行官网前端与浏览器扩展
+# 本仓库为「青盾」开源部分，后端、模型、训练代码、内部资料一律不入库
+# ============================================================
+
+# ---------- 第一步：忽略全部 ----------
+/*
+
+# ---------- 第二步：放行仓库必要文件 ----------
+!.gitignore
+!LICENSE
+!README.md
+
+# ---------- 第三步：放行官网前端 ----------
+!index.html
+!setup.html
+!privacy.html
+!block-preview.html
+
+!assets/
+assets/*
+!assets/style.css
+!assets/main.js
+
+!website/
+website/*
+!website/index.html
+!website/setup.html
+!website/privacy.html
+!website/block-preview.html
+!website/assets/
+website/assets/*
+!website/assets/style.css
+!website/assets/main.js
+
+# ---------- 第四步：放行浏览器扩展 ----------
+!extension/
+extension/__pycache__/
+extension/**/*.py[cod]
+
+# ============================================================
+# 以下为显式防御：即使上方白名单被误改，这些也绝不入库
+# ============================================================
+
+# 密钥与本地配置
+.env
+.env.local
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# 后端与模型（闭源核心）
+backend/
+tools/
+tests/
+conftest.py
+requirements.txt
+gen_formula.py
+技术验证/
+*.onnx
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.h5
+*.ckpt
+
+# 内部资料与比赛材料
+开发文档.md
+青盾-展示PPT.html
+青盾-展示PPT大纲.md
+测试集检测报告*.md
+评分判定细则*.md
+架构图/
+数据集/
+111截图/
+111青盾_运行版/
+111软著申请/
+软著申请/
+111文件/
+111进度与待办/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# 临时与打包产物
+*.tmp
+~$*
+~WRL*.tmp
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.log
+
+# 文档与媒体
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

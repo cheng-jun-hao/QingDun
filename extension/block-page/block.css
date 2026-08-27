@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+}
+
+.panel {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.shield {
+  width: 64px;
+  height: 64px;
+  line-height: 64px;
+  font-size: 32px;
+  font-weight: 900;
+  border-radius: 50%;
+  background: #c62828;
+  color: #fff;
+  margin: 0 auto 16px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 20px;
+  color: #ff8a80;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.blocked-url {
+  font-size: 12px;
+  color: #888;
+  word-break: break-all;
+  margin-bottom: 20px;
+}
+
+.score-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.score-block {
+  flex: 1;
+  background: #0d1b3e;
+  border-radius: 8px;
+  padding: 14px 8px;
+}
+
+.score-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff8a80;
+}
+
+.block {
+  background: #0d1b3e;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.block h2 {
+  font-size: 13px;
+  color: #aaa;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.evidence li,
+.advice li {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-left: 16px;
+  margin-bottom: 3px;
+  color: #ccc;
+}
+
+.knowledge {
+  border-left: 3px solid #ffb74d;
+}
+
+.knowledge-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffb74d;
+  margin-bottom: 6px;
+}
+
+.knowledge-body {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* M13 学生模式：校园反诈提醒 */
+.campus {
+  border-left: 3px solid #4fc3f7;
+}
+
+.campus h2 {
+  color: #4fc3f7;
+}
+
+/* M12 误报上报补充说明 */
+.report-note {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.report-note label {
+  font-size: 12px;
+  color: #999;
+}
+
+.report-note textarea {
+  font-family: inherit;
+  font-size: 13px;
+  color: #eee;
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.report-note textarea:focus {
+  outline: none;
+  border-color: #4fc3f7;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+}
+
+.btn-risk {
+  background: transparent;
+  color: #ff8a80;
+  border: 1px solid #ff8a80;
+  font-size: 13px;
+}
+
+.btn-risk:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-risk:not(:disabled):hover {
+  background: rgba(255, 138, 128, 0.1);
+}
+
+.btn-plain {
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.btn-plain:hover {
+  color: #bbb;
+}
+
+.report-hint {
+  font-size: 12px;
+  color: #2e7d32;
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+.footnote {
+  font-size: 11px;
+  color: #555;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
