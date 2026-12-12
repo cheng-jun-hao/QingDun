@@ -17,16 +17,48 @@
 
 ## 本仓库包含什么
 
-本仓库开源的部分**仅包含前端与扩展**：
-
 | 目录 | 内容 |
 | --- | --- |
 | `extension/` | Chrome / Edge 浏览器扩展（Manifest V3） |
 | `index.html` `setup.html` `privacy.html` | 官网页面（GitHub Pages 源目录） |
 | `website/` | GitHub Pages 发布的同名副本 |
 | `assets/` | 官网样式与交互脚本 |
+| `docs/` | API 参考文档与 OpenAPI 规范 |
+| `sdk/` | Python 与 JavaScript 客户端 SDK |
 
 **不包含**后端服务、机器学习模型权重与训练代码，这些部分不开源。
+
+## 开发者资源
+
+| 资源 | 位置 | 说明 |
+| --- | --- | --- |
+| 浏览器扩展 | [`extension/`](./extension) | 完整源码，可直接加载为已解压扩展 |
+| API 参考 | [docs/API.md](./docs/API.md) | 端点、请求响应字段、阈值、错误语义 |
+| OpenAPI 规范 | [docs/openapi.yaml](./docs/openapi.yaml) | 可导入 Postman / Apifox / Swagger UI，或生成任意语言客户端 |
+| Python SDK | [sdk/python](./sdk/python/README.md) | 零依赖，仅标准库，Python 3.7+ |
+| JavaScript SDK | [sdk/javascript](./sdk/javascript/README.md) | 零依赖，标准 fetch，浏览器与 Node 18+ 通用 |
+
+下载方式：点击仓库页面右上角 **Code → Download ZIP**，解压后 `extension/` 目录即为可直接加载的扩展。
+
+### 快速调用示例
+
+```python
+from qingdun import QingDunClient
+
+client = QingDunClient(base_url="http://127.0.0.1:5000")
+result = client.detect("https://example.com/login")
+
+if result.is_blocked:
+    print(result.conclusion, result.risk_score)
+```
+
+```js
+import { QingDunClient } from "./qingdun.js";
+
+const client = new QingDunClient({ baseUrl: "http://127.0.0.1:5000" });
+const result = await client.detect("https://example.com/login");
+if (result.isBlocked) console.warn(result.conclusion);
+```
 
 ## 功能特性
 
@@ -107,7 +139,13 @@ P_url = 0.15 × P_cnn + 0.85 × P_lgbm
 ├── privacy.html               # 隐私政策
 ├── website/                   # GitHub Pages 同名副本
 ├── assets/                    # 样式与交互脚本
-└── .gitignore                 # 白名单策略：仅放行前端与扩展
+├── docs/                      # API 文档
+│   ├── API.md                 # 接口参考
+│   └── openapi.yaml           # OpenAPI 3.0 规范
+├── sdk/                       # 客户端 SDK
+│   ├── python/                # Python SDK（零依赖）
+│   └── javascript/            # JavaScript SDK（零依赖）
+└── .gitignore                 # 白名单策略：仅放行前端、扩展、文档与 SDK
 ```
 
 ## 技术栈

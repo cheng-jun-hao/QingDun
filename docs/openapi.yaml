@@ -1,0 +1,331 @@
+openapi: 3.0.3
+info:
+  title: 青盾 QingDun API
+  version: 1.0.0
+  description: |
+    浏览器级 AI 反钓鱼检测服务。
+
+    **服务状态：第一轮内测已结束，官方服务器当前已下线。**
+    本规范描述稳定接口契约，下一阶段服务器开放后可直接对接。
+
+    决策阈值：
+    - `p_final > 0.75` → `block`
+    - `0.40 <= p_final <= 0.75` → `warn`
+    - `p_final < 0.40` → `allow`
+  contact:
+    name: QingDun
+    url: https://cheng-jun-hao.github.io/QingDun/
+  license:
+    name: 仅供学习与技术交流使用
+
+servers:
+  - url: http://127.0.0.1:5000
+    description: 本地自建默认地址
+  - url: http://{host}:5000
+    description: 自定义部署地址（官方地址由项目方公布）
+    variables:
+      host:
+        default: your-backend-host
+        description: 后端服务主机名或 IP
+
+tags:
+  - name: system
+    description: 系统状态
+  - name: detect
+    description: 检测
+  - name: feedback
+    description: 误报漏报反馈
+  - name: stats
+    description: 统计
+
+paths:
+  /health:
+    get:
+      tags: [system]
+      summary: 健康检查
+      operationId: health
+      responses:
+        '200':
+          description: 服务存活
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: phishing-detector
+                  version:
+                    type: string
+                    example: 1.0.0
+
+  /api/v1/detect:
+    post:
+      tags: [detect]
+      summary: 检测 URL 风险
+      description: |
+        对单个 URL 执行检测。不传 `page_data` 表示仅做访问前判定；
+        传入 `page_data` 会触发页面内容分析与多模态判定。
+
+        管线异常时返回 `500`，但响应体结构与成功响应一致且 `decision` 固定为
+        `allow`（fails-open），避免检测服务不可用导致全站拦截。
+      operationId: detect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DetectRequest'
+      responses:
+        '200':
+          description: 检测完成
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetectResponse'
+        '400':
+          description: 缺少 url 字段
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: missing url
+        '500':
+          description: 检测管线异常，响应体为放行兜底对象
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetectResponse'
+
+  /api/v1/report:
+    post:
+      tags: [feedback]
+      summary: 上报误报或漏报
+      description: |
+        用户主动发起的反馈，不受匿名统计开关约束。
+        原始 URL 仅在请求内用于计算 SHA256，不落库。
+        落库失败不影响返回 200，通过 `stored` 与 `message` 暴露。
+      operationId: report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRequest'
+      responses:
+        '200':
+          description: 上报已受理
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '400':
+          description: 缺少 url 或 type 非法
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                missingUrl:
+                  value:
+                    error: missing url
+                invalidType:
+                  value:
+                    error: invalid type
+                    valid: [false_negative, false_positive]
+
+  /api/v1/stats:
+    get:
+      tags: [stats]
+      summary: 聚合统计
+      description: |
+        未开启匿名统计时检测表为空，返回全 0 —— 预期行为，非故障。
+        查询失败时同样返回全 0 骨架，并在 `message` 说明原因。
+      operationId: getStats
+      responses:
+        '200':
+          description: 统计数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatsResponse'
+
+components:
+  schemas:
+    Decision:
+      type: string
+      enum: [block, warn, allow]
+      description: 最终决策
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    PageData:
+      type: object
+      description: 页面侧特征，用于访问中判定
+      properties:
+        title:
+          type: string
+        meta_description:
+          type: string
+        body_text:
+          type: string
+          description: 正文文本，建议截断至 4000 字符以内
+        forms:
+          type: array
+          description: 表单元素列表，用于表单风险分析
+          items:
+            type: object
+            additionalProperties: true
+        screenshot:
+          type: string
+          description: 页面截图 base64，供多模态模型做视觉判定
+
+    DetectRequest:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+          example: https://example.com/login
+        page_data:
+          $ref: '#/components/schemas/PageData'
+        student_mode:
+          type: boolean
+          default: false
+          description: 学生模式，开启后对校园相关站点更保守
+        anonymous_stats:
+          type: boolean
+          description: 是否落库本次检测记录，开启后在响应中返回 detection_id
+
+    DetectResponse:
+      type: object
+      properties:
+        url:
+          type: string
+        decision:
+          $ref: '#/components/schemas/Decision'
+        p_final:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: 最终风险概率
+        risk_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: 风险评估分
+        confidence:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        veto:
+          type: string
+          description: 一票否决原因，空字符串表示未触发
+        llm_used:
+          type: boolean
+        student_mode:
+          type: boolean
+        conclusion:
+          type: string
+          description: 面向用户的结论描述
+        evidence:
+          type: array
+          description: 可解释证据条目
+          items:
+            type: string
+        advice:
+          type: array
+          description: 处置建议
+          items:
+            type: string
+        modules:
+          type: object
+          additionalProperties: true
+          description: 各子模块原始输出，结构随算法迭代变化，业务逻辑不建议依赖
+        notes:
+          type: array
+          description: 运行期提示，例如落库失败原因
+          items:
+            type: string
+        detection_id:
+          type: string
+          description: 仅当 anonymous_stats 为 true 时返回
+
+    ReportRequest:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+        type:
+          type: string
+          enum: [false_positive, false_negative]
+          default: false_positive
+        detection_id:
+          type: string
+        result:
+          type: object
+          additionalProperties: true
+          description: 客户端缓存的检测结果快照
+        user_note:
+          type: string
+
+    ReportResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: received
+        type:
+          type: string
+          enum: [false_positive, false_negative]
+        detection_id:
+          type: string
+          nullable: true
+        url_hash:
+          type: string
+          description: 原始 URL 的 SHA256
+        stored:
+          type: boolean
+          description: 是否成功落库
+        report_id:
+          type: string
+          nullable: true
+        message:
+          type: string
+          description: 仅落库失败时出现
+
+    StatsResponse:
+      type: object
+      properties:
+        total_detections:
+          type: integer
+        blocked:
+          type: integer
+        warned:
+          type: integer
+        allowed:
+          type: integer
+        false_positive_rate:
+          type: number
+          format: float
+        false_positive_reports:
+          type: integer
+        false_negative_reports:
+          type: integer
+        message:
+          type: string
+          description: 仅统计查询失败时出现
