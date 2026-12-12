@@ -107,7 +107,9 @@ P_url = 0.15 × P_cnn + 0.85 × P_lgbm
 
 | 指标 | 数值 |
 | --- | --- |
-| 检测准确率 Accuracy | 96.8% |
+| 检测准确率 Accuracy | 95.1% |
+| 精确率 Precision | 99.4% |
+| 召回率 Recall | 62.8% |
 | ROC-AUC | 0.951 |
 | 融合信号维度 | 5-Dim |
 | 检测管线阶段 | 2-Stage |
