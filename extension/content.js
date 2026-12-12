@@ -611,11 +611,13 @@ function showWarnBanner(url, result) {
     color: "#5c4813",
     font: "13px/1.6 'Microsoft YaHei', system-ui, sans-serif",
     padding: "12px 16px",
+    boxSizing: "border-box",
     boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
   });
 
   const inner = makeEl("div", "", {
     maxWidth: "980px",
+    width: "100%",
     margin: "0 auto",
     display: "flex",
     alignItems: "flex-start",
@@ -628,7 +630,7 @@ function showWarnBanner(url, result) {
     color: "#d9822b"
   }));
 
-  const body = makeEl("div", "", { flex: "1", minWidth: "0" });
+  const body = makeEl("div", "", { flex: "1 1 auto", minWidth: "0" });
   const score = result && result.risk_score != null
     ? Math.round(result.risk_score)
     : Math.round(((result && result.p_final) || 0) * 100);
@@ -655,6 +657,13 @@ function showWarnBanner(url, result) {
   btnClose.style.color = "#4a3a0d";
   btnClose.style.padding = "6px 14px";
   btnClose.style.fontSize = "13px";
+  // 宿主页面常带全局 button{width:100%} 等样式，注入元素必须显式复位
+  btnClose.style.width = "auto";
+  btnClose.style.flex = "0 0 auto";
+  btnClose.style.whiteSpace = "nowrap";
+  btnClose.style.boxSizing = "border-box";
+  btnClose.style.lineHeight = "1.4";
+  btnClose.style.height = "auto";
   btnClose.addEventListener("click", () => {
     removeNode(WARN_BANNER_ID);
     document.body.style.paddingTop =
