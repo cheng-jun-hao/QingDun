@@ -59,4 +59,38 @@
       document.getElementById(tab.dataset.target).classList.add("active");
     });
   });
+
+  // 移动端导航菜单
+  const navToggle = document.querySelector(".nav-toggle");
+  const navPanel = document.getElementById("navLinks");
+
+  if (navToggle && navPanel) {
+    const setNav = (open) => {
+      navPanel.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+    };
+    const isOpen = () => navPanel.classList.contains("open");
+
+    navToggle.addEventListener("click", () => setNav(!isOpen()));
+
+    // 点击任一菜单项后收起
+    navPanel.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setNav(false);
+    });
+
+    // Esc 关闭，并把焦点交还按钮
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+
+    // 视口变宽回到桌面布局时复位，避免残留展开状态
+    const desktop = window.matchMedia("(min-width: 901px)");
+    desktop.addEventListener("change", (e) => {
+      if (e.matches) setNav(false);
+    });
+  }
 })();

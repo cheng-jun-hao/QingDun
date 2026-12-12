@@ -134,6 +134,33 @@ body::before {
   color: #07090b !important;
 }
 
+/* 移动端汉堡按钮：桌面端隐藏 */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  background: transparent;
+  border: 1px solid var(--border-bright);
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.18s ease;
+}
+.nav-toggle:hover { border-color: var(--accent); }
+.nav-toggle:hover span { background: var(--accent); }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ---------- HERO ---------- */
 .hero {
   min-height: 100vh;
@@ -354,7 +381,8 @@ body::before {
 /* ---------- FEATURES ---------- */
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* min(300px, 100%) 防止窄视口下 300px 最小轨道撑破容器 */
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 0;
   background: var(--border);
   border: 1px solid var(--border);
@@ -978,12 +1006,94 @@ body::before {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .docs-layout { grid-template-columns: 1fr; }
   .docs-sidebar { position: static; border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 24px; }
-  .nav-links { display: none; }
   .feature { border-right: none; }
+
+  /* 汉堡按钮显示，导航链接收进下拉面板 */
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: #07090b;
+    border-bottom: 1px solid var(--border);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* visibility 延迟到收起动画结束，避免收起过程中闪烁 */
+    transition: max-height 0.28s ease, opacity 0.2s ease, visibility 0s linear 0.28s;
+  }
+  .nav-links.open {
+    max-height: 70vh;
+    overflow-y: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: max-height 0.28s ease, opacity 0.2s ease, visibility 0s;
+  }
+  .nav-links li { border-bottom: 1px solid var(--border); }
+  .nav-links li:last-child { border-bottom: none; }
+  .nav-links a {
+    display: block;
+    padding: 15px 24px;
+    font-size: 14px;
+  }
+  .nav-links a.nav-cta {
+    display: block;
+    margin: 14px 24px;
+    padding: 13px 24px;
+    text-align: center;
+  }
 }
+
+@media (max-width: 620px) {
+  .arch-flow { padding: 24px; }
+  .integrate-wrap { gap: 32px; }
+  .section-head h2 { font-size: 32px; }
+}
+
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .hero-stats { grid-template-columns: 1fr 1fr; }
   .btn { width: 100%; justify-content: center; }
   .hero-actions { flex-direction: column; }
+
+  .hero { padding: 100px 0 60px; }
+  .hero h1 { font-size: clamp(30px, 9vw, 42px); }
+  .hero h1 .mono { font-size: 0.42em; margin-top: 12px; word-break: break-word; }
+  .hero p.lead { font-size: 15px; margin-bottom: 32px; }
+
+  /* 双列统计块在窄屏需要压缩内边距与数字字号，否则数值溢出 */
+  .hero-stats .stat { padding: 20px 14px; }
+  .hero-stats .stat .value { font-size: 26px; }
+  .hero-stats .stat .label { font-size: 10px; letter-spacing: 0.04em; }
+
+  .feature { padding: 28px 20px; }
+  .metric { padding: 24px 16px; }
+  .metrics-grid { grid-template-columns: 1fr; }
+
+  .hero-visual pre { font-size: 11px; }
+  .arch-pipeline { font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 0 16px; }
+  .arch-flow { padding: 18px; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-stats .stat .value { font-size: 30px; }
+}
+
+/* 尊重系统减弱动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
