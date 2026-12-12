@@ -12,7 +12,7 @@
   <style>
     /* Setup page specific styles */
     .setup-hero {
-      padding: 120px 0 60px;
+      padding: 120px 0 0;
       text-align: center;
     }
     .setup-tag {
@@ -319,6 +319,17 @@
   </div>
 </section>
 
+<!-- 服务状态 -->
+<section class="steps-container" style="padding: 40px 0 0;">
+  <div class="status-banner" style="width: min(900px, calc(100% - 48px));">
+    <div class="status-indicator"></div>
+    <div class="status-content">
+      <div class="status-title">第一轮内测已结束，敬请期待下一阶段服务器开放</div>
+      <div class="status-desc">官方后端服务当前已下线，扩展暂时无法连接官方服务器。下方配置流程供参考，下一阶段服务器开放后按此步骤填写即可。</div>
+    </div>
+  </div>
+</section>
+
 <!-- Steps -->
 <section class="steps-container">
   <div class="steps-grid">
@@ -327,11 +338,10 @@
     <div class="step-card">
       <div class="step-number">01</div>
       <div class="step-icon">📋</div>
-      <h3 class="step-title">复制后端地址<span style="font-size: 13px; color: var(--text-dim); font-weight: 400;">（内测版本临时地址）</span></h3>
-      <p class="step-desc">点击下方按钮复制当前可用的后端服务地址</p>
-      <div class="step-code">
-        <button class="copy-btn" onclick="copyBackendUrl(this)">复制</button>
-        <span id="backendUrl">http://44000545.r28.cpolar.top</span>
+      <h3 class="step-title">获取后端地址<span style="font-size: 13px; color: var(--text-dim); font-weight: 400;">（内测阶段暂未开放）</span></h3>
+      <p class="step-desc">官方后端地址由项目方统一发布，服务器开放后本卡片会显示可复制的地址。</p>
+      <div class="step-code" style="font-size: 13px; line-height: 1.8; color: var(--text-dim);">
+        <span id="backendUrl">第一轮内测已结束，敬请期待下一阶段服务器开放</span>
       </div>
     </div>
 
@@ -372,10 +382,10 @@
   <div class="tutorial-step">
     <div class="tutorial-step-num">1</div>
     <div class="tutorial-step-content">
-      <h3>复制后端服务地址</h3>
-      <p>点击 Step 1 卡片中的"复制"按钮，后端地址将被复制到剪贴板。</p>
+      <h3>获取后端服务地址</h3>
+      <p>官方后端地址由项目方统一发布。第一轮内测已结束，敬请期待下一阶段服务器开放。</p>
       <div class="tutorial-tip">
-        💡 <strong>提示：</strong>地址格式为 <code>http://xxx.cpolar.cn</code>，这是一个公网可访问的临时地址。
+        💡 <strong>说明：</strong>服务器开放后，Step 1 卡片会显示当前可用的后端地址，届时复制并填入扩展即可。
       </div>
     </div>
   </div>
@@ -425,21 +435,6 @@
     返回官网 <span>→</span>
   </a>
 </section>
-
-<script>
-  // Copy backend URL
-  function copyBackendUrl(btn) {
-    const url = document.getElementById('backendUrl').textContent.trim();
-    navigator.clipboard.writeText(url).then(() => {
-      btn.textContent = '已复制';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.textContent = '复制';
-        btn.classList.remove('copied');
-      }, 2000);
-    });
-  }
-</script>
 
 </body>
 </html>
